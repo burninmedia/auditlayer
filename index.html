@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Audit Trail — Every AI decision, logged and accountable</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --accent: #2f81f7;
+      --accent-hover: #58a6ff;
+      --text: #c9d1d9;
+      --text-muted: #8b949e;
+      --heading: #f0f6fc;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAV */
+    nav {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--heading);
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--accent); }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+    nav ul li a {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    nav ul li a:hover { color: var(--heading); }
+
+    /* HERO */
+    .hero {
+      padding: 100px 0 80px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      color: var(--heading);
+      line-height: 1.2;
+      margin-bottom: 20px;
+      letter-spacing: -0.03em;
+    }
+    .hero h1 .accent { color: var(--accent); }
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 40px;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--text-muted); color: var(--heading); }
+
+    /* SECTION */
+    section { padding: 80px 0; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-title h2 {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: var(--heading);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .section-title p {
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* FEATURES */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 28px;
+    }
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(47,129,247,0.15);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+    }
+    .feature-card h3 {
+      color: var(--heading);
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    /* HOW IT WORKS */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .step {
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      min-width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .step h3 { color: var(--heading); margin-bottom: 6px; font-size: 1.05rem; }
+    .step p { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* CTA / WAITLIST */
+    .cta {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .cta h2 {
+      color: var(--heading);
+      font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .cta p { color: var(--text-muted); margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .waitlist-form {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .waitlist-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--heading);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .waitlist-form input:focus { border-color: var(--accent); }
+    .waitlist-form button { padding: 12px 28px; white-space: nowrap; }
+    .form-msg {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      min-height: 20px;
+    }
+    .form-msg.success { color: #3fb950; }
+    .form-msg.error { color: #f85149; }
+
+    /* FOOTER */
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    footer p + p { margin-top: 6px; }
+
+    /* DIVIDER */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    /* MOBILE */
+    @media (max-width: 640px) {
+      nav ul { display: none; }
+      .hero { padding: 70px 0 60px; }
+      .step { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">audit<span>layer</span></div>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#waitlist">Waitlist</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <h1>Agent Audit Trail<br><span class="accent">Every AI decision,</span> logged and accountable</h1>
+    <p>Capture, store, and inspect every decision your AI agents make — with immutable logs designed for EU AI Act compliance and enterprise accountability.</p>
+    <div class="hero-btns">
+      <a href="#waitlist" class="btn btn-primary">Join the Waitlist</a>
+      <a href="#features" class="btn btn-outline">See How It Works</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section id="features">
+  <div class="container">
+    <div class="section-title">
+      <h2>Built for accountability at scale</h2>
+      <p>From autonomous agents to production AI systems — Agent Audit Trail gives your team the visibility it needs.</p>
+    </div>
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Decision Logging</h3>
+        <p>Every agent action — prompts, model responses, tool calls, and outcomes — is captured in a structured, queryable log. Know exactly what your agents did and why.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⚖️</div>
+        <h3>EU AI Act Compliance</h3>
+        <p>High-stakes AI decisions require a paper trail. Agent Audit Trail generates the documentation and audit exports regulators demand, out of the box.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Immutable Audit Trails</h3>
+        <p>Cryptographically signed logs that can't be altered or deleted. Tamper-evident storage ensures your audit trail holds up in any investigation or legal proceeding.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section id="how-it-works">
+  <div class="container">
+    <div class="section-title">
+      <h2>How it works</h2>
+      <p>Three steps to full visibility into your AI agents.</p>
+    </div>
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>Integrate in minutes</h3>
+          <p>Add our SDK or sidecar proxy to your agent infrastructure. No major re-architecture required — we work alongside your existing stack.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>Logs flow in automatically</h3>
+          <p>Every decision, tool call, and response is captured, timestamped, and signed. Structured metadata makes logs machine-readable and human-inspectable.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>Query, export, prove</h3>
+          <p>Use the dashboard to explore decisions, run compliance exports, and generate audit reports — whenever you need them, not just after something goes wrong.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section id="waitlist" class="cta">
+  <div class="container">
+    <h2>Get early access</h2>
+    <p>We're onboarding design partners over the coming months. Leave your email and we'll be in touch.</p>
+    <form class="waitlist-form" id="waitlistForm" novalidate>
+      <input type="email" id="emailInput" placeholder="you@company.com" required />
+      <button type="submit" class="btn btn-primary">Request Access</button>
+    </form>
+    <p class="form-msg" id="formMsg"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Agent Audit Trail. All rights reserved.</p>
+    <p><a href="mailto:hello@auditlayer.com">hello@auditlayer.com</a></p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('waitlistForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var email = document.getElementById('emailInput').value.trim();
+    var msg = document.getElementById('formMsg');
+    if (!email || !email.includes('@')) {
+      msg.className = 'form-msg error';
+      msg.textContent = 'Please enter a valid email address.';
+      return;
+    }
+    // Static submit — replace with real API call when ready
+    msg.className = 'form-msg success';
+    msg.textContent = 'You\'re on the list! We\'ll be in touch soon.';
+    document.getElementById('emailInput').value = '';
+  });
+</script>
+
+</body>
+</html>
